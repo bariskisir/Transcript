@@ -1,11 +1,6 @@
-/**
- * Defines renderer-safe OpenRouter speech model metadata and pricing normalization helpers.
- */
-
 export const OPENROUTER_CATALOG_URL = 'https://openrouter.ai/api/frontend/v1/catalog/models'
 export const OPENROUTER_KEYS_URL = 'https://openrouter.ai/settings/keys'
 
-/** Common transcription languages pinned ahead of the alphabetical ISO list. */
 export const OPENROUTER_FEATURED_TRANSCRIPTION_LANGUAGES = [
   'en',
   'tr',
@@ -29,7 +24,6 @@ export const OPENROUTER_FEATURED_TRANSCRIPTION_LANGUAGES = [
   'fa',
 ] as const
 
-/** ISO 639-1 language codes accepted by OpenRouter's optional STT language parameter. */
 export const OPENROUTER_TRANSCRIPTION_LANGUAGES = [
   'aa',
   'ab',
@@ -219,7 +213,6 @@ export const OPENROUTER_TRANSCRIPTION_LANGUAGES = [
 
 const featuredTranscriptionLanguages = new Set<string>(OPENROUTER_FEATURED_TRANSCRIPTION_LANGUAGES)
 
-/** Complete OpenRouter language order used consistently by every renderer dropdown. */
 export const ORDERED_OPENROUTER_TRANSCRIPTION_LANGUAGES = [
   ...OPENROUTER_FEATURED_TRANSCRIPTION_LANGUAGES,
   ...OPENROUTER_TRANSCRIPTION_LANGUAGES.filter(
@@ -227,14 +220,12 @@ export const ORDERED_OPENROUTER_TRANSCRIPTION_LANGUAGES = [
   ),
 ]
 
-/** Renderer-safe metadata for one duration-priced OpenRouter STT model. */
 export interface OpenRouterSpeechModel {
   id: string
   name: string
   hourlyPriceUsd: number
 }
 
-/** Converts a duration price into its hourly USD equivalent. */
 export const toHourlyPriceUsd = (price: number, unitLabel: string): number | null => {
   if (!Number.isFinite(price) || price < 0) return null
   if (unitLabel === '/second') return price * 3_600

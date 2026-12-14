@@ -1,7 +1,3 @@
-/**
- * Defines independently typed transcription providers and their provider-specific settings.
- */
-
 import {
   DEEPGRAM_DEFAULT_MODEL,
   type DeepgramDiarization,
@@ -13,10 +9,51 @@ export const REMOTE_TRANSCRIPTION_PROVIDERS = ['deepgram', 'openrouter'] as cons
 export const REST_TRANSCRIPTION_SPEEDS = ['low', 'medium', 'high'] as const
 
 export type TranscriptionProvider = (typeof TRANSCRIPTION_PROVIDERS)[number]
-/** Transcription providers that require an encrypted remote API credential. */
 export type RemoteTranscriptionProvider = (typeof REMOTE_TRANSCRIPTION_PROVIDERS)[number]
-/** Responsiveness profile used by request-response transcription providers. */
 export type RestTranscriptionSpeed = (typeof REST_TRANSCRIPTION_SPEEDS)[number]
+
+export const TRANSCRIPTION_PROVIDER_ENV_VARS: Record<RemoteTranscriptionProvider, string> = {
+  deepgram: 'DEEPGRAM_API_KEY',
+  openrouter: 'OPENROUTER_API_KEY',
+}
+
+export const getTranscriptionProviderEnvVar = (provider: RemoteTranscriptionProvider): string =>
+  TRANSCRIPTION_PROVIDER_ENV_VARS[provider]
+
+export interface TranscriptionProviderCapabilities {
+  requiresApiKey: boolean
+  transport: 'websocket' | 'rest' | 'local'
+  supportsSpeed: boolean
+  supportsAutoLanguage: boolean
+}
+
+export const TRANSCRIPTION_PROVIDER_CAPABILITIES: Record<
+  TranscriptionProvider,
+  TranscriptionProviderCapabilities
+> = {
+  deepgram: {
+    requiresApiKey: true,
+    transport: 'websocket',
+    supportsSpeed: false,
+    supportsAutoLanguage: false,
+  },
+  openrouter: {
+    requiresApiKey: true,
+    transport: 'rest',
+    supportsSpeed: true,
+    supportsAutoLanguage: true,
+  },
+  local: {
+    requiresApiKey: false,
+    transport: 'local',
+    supportsSpeed: false,
+    supportsAutoLanguage: true,
+  },
+}
+
+export const getActiveTranscriptionLanguage = (
+  settings: TranscriptionProviderSettings[TranscriptionProvider],
+): string => settings.language
 
 export interface DeepgramTranscriptionSettings {
   language: string
@@ -35,14 +72,12 @@ export interface DeepgramTranscriptionSettings {
   mipOptOut: boolean
 }
 
-/** Request parameters supported consistently by OpenRouter's STT endpoint. */
 export interface OpenRouterTranscriptionSettings {
   model: string
   language: string
   speed: RestTranscriptionSpeed
 }
 
-/** Persisted model and language intent for on-device transcription. */
 export interface LocalTranscriptionSettings {
   modelId: string
   language: string
@@ -58,12 +93,10 @@ export type DeepgramTranscriptionSettingsPatch = {
   [Key in keyof DeepgramTranscriptionSettings]?: DeepgramTranscriptionSettings[Key] | undefined
 }
 
-/** Partial persisted update for OpenRouter-specific STT settings. */
 export type OpenRouterTranscriptionSettingsPatch = {
   [Key in keyof OpenRouterTranscriptionSettings]?: OpenRouterTranscriptionSettings[Key] | undefined
 }
 
-/** Partial persisted update for local transcription settings. */
 export type LocalTranscriptionSettingsPatch = {
   [Key in keyof LocalTranscriptionSettings]?: LocalTranscriptionSettings[Key] | undefined
 }

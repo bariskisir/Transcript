@@ -1,7 +1,3 @@
-/**
- * Translates completed sentences through Bing Translator's keyless web-session client.
- */
-
 import { translate as bingTranslate } from 'bing-translate-api'
 import type { TranslationTargetLanguage } from '@shared/translation'
 import { toGoogleLanguageCode } from '@shared/translation'
@@ -16,7 +12,6 @@ type BingTranslate = (
   targetLanguage: string,
 ) => Promise<BingTranslationResponse | undefined>
 
-/** Converts application language codes into values accepted by the Bing web client. */
 const toBingLanguageCode = (language: string): string => {
   if (language.toLowerCase().startsWith('zh')) {
     return /(?:hant|tw|hk)/iu.test(language) ? 'zh-Hant' : 'zh-Hans'
@@ -24,12 +19,9 @@ const toBingLanguageCode = (language: string): string => {
   return toGoogleLanguageCode(language)
 }
 
-/** Provides keyless sentence translation through Bing's browser-facing workflow. */
 export default class BingTranslateService {
-  /** Creates a translator with an injectable client boundary for deterministic tests. */
   public constructor(private readonly translateWithBing: BingTranslate = bingTranslate) {}
 
-  /** Translates one sentence through Bing's temporary anonymous web session. */
   public async translate(
     sentence: string,
     sourceLanguage: string,

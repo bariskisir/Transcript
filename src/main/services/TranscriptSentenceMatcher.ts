@@ -1,7 +1,3 @@
-/**
- * Finds completed sentences and maps their character ranges back to durable source segments.
- */
-
 import type { TranscriptSegment } from '@shared/types'
 
 export interface CompletedTranscriptSentence {
@@ -25,7 +21,6 @@ interface SegmentRange {
 const SENTENCE_ENDINGS = new Set(['.', '!', '?'])
 const CLOSING_MARKS = new Set(['"', "'", ')', ']', '}'])
 
-/** Joins final segments exactly as the renderer does and records each segment's text range. */
 const renderSegments = (
   segments: TranscriptSegment[],
 ): { text: string; ranges: SegmentRange[] } => {
@@ -44,7 +39,6 @@ const renderSegments = (
   return { text, ranges }
 }
 
-/** Builds one trimmed sentence match and resolves every overlapping durable segment. */
 const createSentenceMatch = (
   text: string,
   ranges: SegmentRange[],
@@ -65,7 +59,6 @@ const createSentenceMatch = (
   }
 }
 
-/** Extracts punctuation-complete sentences with source segment identifiers for hover mapping. */
 export const findCompletedTranscriptSentences = (
   segments: TranscriptSegment[],
   options: TranscriptSentenceMatchOptions = {},

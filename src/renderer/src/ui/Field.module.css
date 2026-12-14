@@ -1,0 +1,332 @@
+.selectWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.selectTrigger {
+  width: 100%;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  color: var(--color-text-1);
+  font-size: 13px;
+  line-height: 28px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background-color 120ms ease;
+
+  &:focus-visible,
+  &[data-open='true'] {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-mute);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-primary);
+  }
+}
+
+.selectTriggerSm {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 12px;
+  line-height: 24px;
+}
+
+.selectValue {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.selectPlaceholder {
+  color: var(--color-text-3);
+}
+
+.chevron {
+  flex: 0 0 auto;
+  color: var(--color-text-3);
+  transition:
+    transform 120ms ease,
+    color 120ms ease;
+}
+
+.selectTrigger[data-open='true'] .chevron {
+  color: var(--color-text-2);
+}
+
+.selectPopup {
+  position: fixed;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-select-popup-bg);
+  box-shadow: var(--shadow-select-popup);
+  animation: selectPopupIn 120ms ease-out;
+}
+
+.selectSearchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 2px 2px 6px;
+  border-bottom: 1px solid var(--color-border-soft);
+  margin-bottom: 4px;
+}
+
+.selectSearchIcon {
+  position: absolute;
+  left: 10px;
+  color: var(--color-text-3);
+  pointer-events: none;
+}
+
+.selectSearchInput {
+  width: 100%;
+  height: 28px;
+  padding: 0 8px 0 28px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-input-bg);
+  color: var(--color-text-1);
+  font-size: 12px;
+  user-select: text;
+
+  &::placeholder {
+    color: var(--color-text-3);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+}
+
+.selectList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  max-height: 248px;
+}
+
+.selectEmpty {
+  padding: 12px 10px;
+  color: var(--color-text-3);
+  font-size: 12px;
+  text-align: center;
+}
+
+@keyframes selectPopupIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.selectOption {
+  width: 100%;
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-1);
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+
+  &[data-highlighted='true'] {
+    background: var(--color-select-option-hover);
+  }
+
+  &[data-selected='true'] {
+    background: var(--color-select-option-selected);
+    font-weight: 600;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.selectOptionLabel {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field {
+  width: 100%;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  color: var(--color-text-1);
+  font-size: 13px;
+  user-select: text;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+
+  &::placeholder {
+    color: var(--color-text-3);
+  }
+
+  &:read-only {
+    background: var(--color-background-soft);
+    color: var(--color-text-2);
+    cursor: default;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-mute);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled):not(:read-only) {
+    border-color: var(--color-primary);
+  }
+}
+
+.textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-input-bg);
+  color: var(--color-text-1);
+  font-size: 13px;
+  line-height: 1.5;
+  resize: vertical;
+  user-select: text;
+  transition:
+    border-color 120ms ease,
+    box-shadow 120ms ease;
+
+  &::placeholder {
+    color: var(--color-text-3);
+  }
+
+  &:read-only {
+    background: var(--color-background-soft);
+    color: var(--color-text-2);
+    cursor: default;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--color-primary-mute);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled):not(:read-only) {
+    border-color: var(--color-primary);
+  }
+}
+
+.numberField {
+  font-variant-numeric: tabular-nums;
+}
+
+.secretWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.secretInput {
+  padding-right: 32px;
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  color: var(--color-text-3);
+  pointer-events: none;
+}
+
+.searchInput {
+  padding-left: 30px;
+  padding-right: 28px;
+}
+
+.iconActionButton {
+  position: absolute;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--color-text-1);
+    background: var(--color-hover);
+  }
+}

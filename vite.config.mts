@@ -1,25 +1,20 @@
-/**
- * Builds the Electron main, preload, and React renderer processes with Vite.
- */
-
+import type { SpawnOptions } from 'node:child_process'
 import { resolve } from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
-import electron from 'vite-plugin-electron/simple'
 import { notBundle } from 'vite-plugin-electron/plugin'
+import electron from 'vite-plugin-electron/simple'
 
 const repositoryRoot = resolve('.')
 
-/** Starts Electron from the repository root without weakening its sandbox flags. */
 const startElectron = async ({
   startup,
 }: {
-  startup: (
-    argv?: string[],
-    options?: import('node:child_process').SpawnOptions,
-  ) => Promise<boolean>
+  startup: (argv?: string[], options?: SpawnOptions) => Promise<boolean>
 }): Promise<void> => {
-  await startup(['.'], { cwd: repositoryRoot })
+  await startup(process.platform === 'linux' ? ['.', '--ozone-platform=x11'] : ['.'], {
+    cwd: repositoryRoot,
+  })
 }
 
 export default defineConfig({

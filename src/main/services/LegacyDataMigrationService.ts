@@ -1,7 +1,3 @@
-/**
- * Migrates only durable Transcript data and discards obsolete Electron runtime files.
- */
-
 import { constants, type Dirent } from 'node:fs'
 import { copyFile, mkdir, readdir, rm } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
@@ -14,10 +10,8 @@ interface MigrationPaths {
 }
 
 export default class LegacyDataMigrationService {
-  /** Creates a one-time migration constrained to the previous application directory. */
   public constructor(private readonly paths: MigrationPaths) {}
 
-  /** Copies allow-listed durable files and removes the obsolete runtime directory afterward. */
   public async migrate(): Promise<void> {
     if (!this.isSafeLegacyRoot()) throw new Error('The legacy data path is not safe to migrate.')
     if (!(await this.directoryExists(this.paths.legacyRoot))) return
@@ -28,10 +22,6 @@ export default class LegacyDataMigrationService {
     await this.copyOptionalFile(
       join(legacyDataRoot, 'settings.json'),
       join(this.paths.dataRoot, 'settings.json'),
-    )
-    await this.copyOptionalFile(
-      join(legacyDataRoot, 'credentials.bin'),
-      join(this.paths.dataRoot, 'credentials.bin'),
     )
     await this.copyDirectoryFiles(
       join(legacyDataRoot, 'transcripts'),
@@ -46,7 +36,6 @@ export default class LegacyDataMigrationService {
     await rm(this.paths.legacyRoot, { recursive: true, force: true })
   }
 
-  /** Copies one durable file only when the destination does not already exist. */
   private async copyOptionalFile(sourcePath: string, destinationPath: string): Promise<void> {
     try {
       await copyFile(sourcePath, destinationPath, constants.COPYFILE_EXCL)
@@ -56,7 +45,6 @@ export default class LegacyDataMigrationService {
     }
   }
 
-  /** Copies allow-listed files from one optional legacy directory. */
   private async copyDirectoryFiles(
     sourceDirectory: string,
     destinationDirectory: string,
@@ -80,7 +68,6 @@ export default class LegacyDataMigrationService {
     }
   }
 
-  /** Returns whether an optional legacy directory currently exists. */
   private async directoryExists(directoryPath: string): Promise<boolean> {
     try {
       await readdir(directoryPath)
@@ -91,7 +78,6 @@ export default class LegacyDataMigrationService {
     }
   }
 
-  /** Verifies that recursive cleanup can affect only the expected sibling application folder. */
   private isSafeLegacyRoot(): boolean {
     const legacyRoot = resolve(this.paths.legacyRoot)
     const applicationDataRoot = resolve(this.paths.applicationDataRoot)

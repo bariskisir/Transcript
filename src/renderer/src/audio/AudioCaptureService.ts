@@ -1,9 +1,5 @@
-/**
- * Captures microphone and speaker-loopback streams and converts each independently to PCM16.
- */
-
-import type { AudioSource, DesktopPlatform } from '@shared/types'
 import { PCM_WORKLET_SOURCE } from '@shared/pcmWorkletSource'
+import type { AudioSource, DesktopPlatform } from '@shared/types'
 
 interface CaptureBinding {
   stream: MediaStream
@@ -34,15 +30,9 @@ const PSEUDO_DEVICE_IDS = new Set(['default', 'communications'])
 const PCM_CHUNK_SAMPLES = 1_600
 const WORKLET_FLUSH_TIMEOUT_MS = 150
 
-/** Returns true only for a concrete Chromium audio endpoint identifier. */
 const isPhysicalDeviceId = (deviceId: string): boolean =>
   Boolean(deviceId) && !PSEUDO_DEVICE_IDS.has(deviceId)
 
-/**
- * Builds a set of output-device groupIds so an input sharing that group can be
- * identified as a monitor source on Linux.  This works across PulseAudio native
- * and PipeWire (via pipewire-pulse).
- */
 const buildOutputGroupIds = (devices: MediaDeviceInfo[]): Set<string> => {
   const groupIds = new Set<string>()
   for (const device of devices) {
@@ -53,71 +43,49 @@ const buildOutputGroupIds = (devices: MediaDeviceInfo[]): Set<string> => {
   return groupIds
 }
 
-/** Returns true when a device label suggests a monitor source. */
 const hasMonitorLabel = (label: string): boolean => /\bmonitor\b/i.test(label)
 
-export default class AudioCaptureService {
+export class AudioCaptureService {
   private readonly bindings = new Map<AudioSource, CaptureBinding>()
+  private activeOptions: StartOptions | null = null
   private currentPlatform: DesktopPlatform = 'win32'
 
-  /** Lists microphone inputs and speaker outputs exposed by Chromium. */
   public async listDevices(platform?: DesktopPlatform): Promise<AudioDevice[]> {
     const effectivePlatform = platform ?? this.currentPlatform
     const devices = await navigator.mediaDevices.enumerateDevices()
     const endpoints = new Map<string, AudioDevice>()
-
-    for (const device of devices) {
+    devices.forEach((device) => {
       if (
         (device.kind !== 'audioinput' && device.kind !== 'audiooutput') ||
         !isPhysicalDeviceId(device.deviceId)
       ) {
-        continue
+        return
       }
-      const endpointKey = `${device.kind}:${device.groupId || device.deviceId}`
-
-      if (device.kind === 'audioinput') {
-        if (effectivePlatform === 'linux') {
-          if (hasMonitorLabel(device.label) || /\.monitor$/i.test(device.deviceId)) {
-            const speakerKey = `speaker:${device.groupId || device.deviceId}`
-            if (!endpoints.has(speakerKey)) {
-              endpoints.set(speakerKey, {
-                id: device.deviceId,
-                label: device.label,
-                kind: 'speaker',
-              })
-            }
-          } else {
-            if (!endpoints.has(endpointKey)) {
-              endpoints.set(endpointKey, {
-                id: device.deviceId,
-                label: device.label,
-                kind: 'microphone',
-              })
-            }
-          }
-        } else {
-          if (!endpoints.has(endpointKey)) {
-            endpoints.set(endpointKey, {
-              id: device.deviceId,
-              label: device.label,
-              kind: 'microphone',
-            })
-          }
+      const kind = device.kind === 'audioinput' ? 'microphone' : 'speaker'
+      const endpointKey = `${kind}:${device.groupId || device.deviceId}`
+      if (effectivePlatform === 'linux') {
+        if (device.kind === 'audioinput' && hasMonitorLabel(device.label)) {
+          endpoints.set(`speaker:${device.groupId || device.deviceId}`, {
+            id: device.deviceId,
+            label: device.label,
+            kind: 'speaker',
+          })
+          return
         }
-      } else {
-        if (effectivePlatform === 'linux') continue
-        if (!endpoints.has(endpointKey)) {
-          endpoints.set(endpointKey, { id: device.deviceId, label: device.label, kind: 'speaker' })
-        }
+        if (device.kind === 'audiooutput') return
       }
-    }
-
+      if (!endpoints.has(endpointKey)) {
+        endpoints.set(endpointKey, { id: device.deviceId, label: device.label, kind })
+      }
+    })
     return [...endpoints.values()]
   }
 
-  /** Starts every requested source and rolls back if any capture fails. */
   public async start(options: StartOptions): Promise<void> {
-    if (this.bindings.size > 0) throw new Error('Audio capture is already active.')
+    if (this.activeOptions !== null || this.bindings.size > 0) {
+      throw new Error('Audio capture is already active.')
+    }
+    this.activeOptions = options
     this.currentPlatform = options.platform
     try {
       for (const source of options.sources) {
@@ -133,8 +101,28 @@ export default class AudioCaptureService {
     }
   }
 
-  /** Stops tracks, audio graphs, and worklet contexts for all sources. */
+  public async enableMicrophone(deviceId: string): Promise<void> {
+    const options = this.activeOptions
+    if (!options || this.bindings.has('microphone')) return
+    const nextOptions: StartOptions = { ...options, microphoneDeviceId: deviceId }
+    this.activeOptions = nextOptions
+    const stream = await this.createMicrophoneStream(deviceId)
+    if (this.activeOptions !== nextOptions) {
+      this.stopStreamTracks(stream)
+      return
+    }
+    await this.attachStream('microphone', stream, nextOptions)
+  }
+
+  public async disableSource(source: AudioSource): Promise<void> {
+    const binding = this.bindings.get(source)
+    if (!binding) return
+    this.bindings.delete(source)
+    await this.releaseBinding(binding, true)
+  }
+
   public async stop(): Promise<void> {
+    this.activeOptions = null
     const bindings = [...this.bindings.values()]
     this.bindings.clear()
     await Promise.allSettled(
@@ -144,7 +132,6 @@ export default class AudioCaptureService {
     )
   }
 
-  /** Requests an unprocessed mono microphone stream for accurate transcription. */
   private async createMicrophoneStream(deviceId: string): Promise<MediaStream> {
     const devices = await this.listDevices()
     const selectedDeviceId = devices.some(
@@ -164,7 +151,6 @@ export default class AudioCaptureService {
     })
   }
 
-  /** Requests Windows speaker loopback or Linux monitor source capture based on platform. */
   private async createSpeakerStream(deviceId: string): Promise<MediaStream> {
     if (this.currentPlatform === 'linux') {
       return this.createLinuxSpeakerStream(deviceId)
@@ -182,28 +168,11 @@ export default class AudioCaptureService {
     return stream
   }
 
-  /** Captures system audio via a PulseAudio/PipeWire monitor source on Linux. */
   private async createLinuxSpeakerStream(deviceId: string): Promise<MediaStream> {
     const devices = await navigator.mediaDevices.enumerateDevices()
     const monitorSources = this.findLinuxMonitorSources(devices)
-
-    if (isPhysicalDeviceId(deviceId)) {
-      const selected = monitorSources.find((device) => device.deviceId === deviceId)
-      if (selected) {
-        return navigator.mediaDevices.getUserMedia({
-          video: false,
-          audio: {
-            deviceId: { exact: selected.deviceId },
-            channelCount: 1,
-            echoCancellation: false,
-            noiseSuppression: false,
-            autoGainControl: false,
-          },
-        })
-      }
-    }
-
-    const fallback = monitorSources[0]
+    const selected = monitorSources.find((device) => device.deviceId === deviceId)
+    const fallback = selected ?? monitorSources[0]
     if (!fallback) {
       throw new Error(
         'No monitor source found for speaker loopback. Ensure PulseAudio or PipeWire is running.',
@@ -221,10 +190,6 @@ export default class AudioCaptureService {
     })
   }
 
-  /**
-   * Finds monitor sources for actual capture: label first, then groupId
-   * matching as a fallback for PipeWire systems where labels are generic.
-   */
   private findLinuxMonitorSources(devices: MediaDeviceInfo[]): MediaDeviceInfo[] {
     const outputGroupIds = buildOutputGroupIds(devices)
     const labelMatches: MediaDeviceInfo[] = []
@@ -242,7 +207,6 @@ export default class AudioCaptureService {
     return labelMatches.length > 0 ? labelMatches : groupMatches
   }
 
-  /** Attaches a stream to an AudioWorklet and a silent sink that keeps processing alive. */
   private async attachStream(
     source: AudioSource,
     stream: MediaStream,
@@ -324,7 +288,6 @@ export default class AudioCaptureService {
     }
   }
 
-  /** Releases one complete audio graph and optionally flushes its final PCM packet. */
   private async releaseBinding(binding: CaptureBinding, flush: boolean): Promise<void> {
     clearInterval(binding.diagnosticTimer)
     this.stopStreamTracks(binding.stream)
@@ -339,14 +302,12 @@ export default class AudioCaptureService {
     }
   }
 
-  /** Stops every track belonging to one captured media stream. */
   private stopStreamTracks(stream: MediaStream): void {
     stream.getTracks().forEach((track) => {
       track.stop()
     })
   }
 
-  /** Flushes the final partial PCM packet before an audio graph is released. */
   private async flushWorklet(workletNode: AudioWorkletNode): Promise<void> {
     await new Promise<void>((resolve) => {
       let settled = false
@@ -366,3 +327,5 @@ export default class AudioCaptureService {
     })
   }
 }
+
+export const captureService = new AudioCaptureService()

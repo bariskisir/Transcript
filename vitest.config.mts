@@ -1,7 +1,3 @@
-/**
- * Aligns Vitest module resolution with the Electron main and renderer build aliases.
- */
-
 import { resolve } from 'node:path'
 import { defineConfig } from 'vitest/config'
 

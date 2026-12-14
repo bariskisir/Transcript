@@ -1,0 +1,282 @@
+:root,
+body[theme-mode='dark'] {
+  --font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable', 'Segoe UI', Inter,
+    system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --color-background: #141416;
+  --color-background-soft: #1c1c1f;
+  --color-background-mute: #252529;
+  --color-sidebar: #18181b;
+  --color-surface: #1b1b1e;
+  --color-surface-elevated: #242428;
+  --color-navbar: #171719;
+  --color-text-1: rgba(255, 255, 255, 0.93);
+  --color-text-2: rgba(235, 235, 245, 0.72);
+  --color-text-3: rgba(235, 235, 245, 0.56);
+  --color-primary: #756ef2;
+  --color-primary-btn: #5f57e6;
+  --color-primary-hover: #4f46e5;
+  --color-primary-soft: rgba(117, 110, 242, 0.45);
+  --color-primary-mute: rgba(117, 110, 242, 0.16);
+  --color-icon: rgba(255, 255, 255, 0.68);
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-strong: rgba(255, 255, 255, 0.2);
+  --color-border-soft: rgba(255, 255, 255, 0.06);
+  --color-hover: rgba(255, 255, 255, 0.06);
+  --color-active: rgba(255, 255, 255, 0.11);
+  --color-input-bg: #141416;
+  --color-select-popup-bg: #1f1f23;
+  --color-select-option-hover: rgba(255, 255, 255, 0.08);
+  --color-select-option-selected: rgba(117, 110, 242, 0.2);
+  --color-switch-track: rgba(255, 255, 255, 0.22);
+  --color-switch-thumb: #ffffff;
+  --color-success: #22c55e;
+  --color-success-mute: rgba(34, 197, 94, 0.14);
+  --color-error: #ff5c61;
+  --color-error-btn: #d9383d;
+  --color-error-hover: #be2b30;
+  --color-error-mute: rgba(255, 92, 97, 0.14);
+  --color-warning: #f5b025;
+  --color-warning-mute: rgba(245, 176, 37, 0.14);
+  --color-mic: #38bdf8;
+  --color-mic-mute: rgba(56, 189, 248, 0.14);
+  --color-speaker: #fbbf24;
+  --color-speaker-mute: rgba(251, 191, 36, 0.14);
+  --color-overlay: rgba(0, 0, 0, 0.56);
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --shadow-popup: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --shadow-select-popup:
+    0 6px 16px 0 rgba(0, 0, 0, 0.32), 0 3px 6px -4px rgba(0, 0, 0, 0.48),
+    0 9px 28px 8px rgba(0, 0, 0, 0.2);
+}
+
+body[theme-mode='light'] {
+  --color-background: #f8f8fa;
+  --color-background-soft: #f0f0f4;
+  --color-background-mute: #e6e6ec;
+  --color-sidebar: #f2f2f5;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-navbar: #f5f5f5;
+  --color-text-1: rgba(0, 0, 0, 0.9);
+  --color-text-2: rgba(0, 0, 0, 0.68);
+  --color-text-3: rgba(0, 0, 0, 0.58);
+  --color-primary: #4f46e5;
+  --color-primary-btn: #4f46e5;
+  --color-primary-hover: #4338ca;
+  --color-primary-soft: rgba(79, 70, 229, 0.42);
+  --color-primary-mute: rgba(79, 70, 229, 0.12);
+  --color-icon: rgba(0, 0, 0, 0.64);
+  --color-border: rgba(0, 0, 0, 0.1);
+  --color-border-strong: rgba(0, 0, 0, 0.2);
+  --color-border-soft: rgba(0, 0, 0, 0.06);
+  --color-hover: rgba(0, 0, 0, 0.045);
+  --color-active: rgba(0, 0, 0, 0.085);
+  --color-input-bg: #ffffff;
+  --color-select-popup-bg: #ffffff;
+  --color-select-option-hover: rgba(0, 0, 0, 0.045);
+  --color-select-option-selected: rgba(79, 70, 229, 0.11);
+  --color-switch-track: rgba(0, 0, 0, 0.22);
+  --color-switch-thumb: #ffffff;
+  --color-success: #15803d;
+  --color-success-mute: rgba(21, 128, 61, 0.12);
+  --color-error: #d9383d;
+  --color-error-btn: #d9383d;
+  --color-error-hover: #b91c1c;
+  --color-error-mute: rgba(217, 56, 61, 0.1);
+  --color-warning: #b45309;
+  --color-warning-mute: rgba(180, 83, 9, 0.11);
+  --color-mic: #0369a1;
+  --color-mic-mute: rgba(3, 105, 161, 0.11);
+  --color-speaker: #b45309;
+  --color-speaker-mute: rgba(180, 83, 9, 0.11);
+  --color-overlay: rgba(0, 0, 0, 0.36);
+  --shadow-popup: 0 10px 28px rgba(0, 0, 0, 0.14);
+  --shadow-select-popup:
+    0 6px 16px 0 rgba(0, 0, 0, 0.08), 0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+
+body[theme-mode='dark'][accent-color='orange'] {
+  --color-primary: #f26b3a;
+  --color-primary-btn: #d94814;
+  --color-primary-hover: #c23e10;
+  --color-primary-soft: rgba(242, 107, 58, 0.45);
+  --color-primary-mute: rgba(242, 107, 58, 0.16);
+  --color-select-option-selected: rgba(242, 107, 58, 0.2);
+}
+
+body[theme-mode='light'][accent-color='orange'] {
+  --color-primary: #d94814;
+  --color-primary-btn: #d94814;
+  --color-primary-hover: #be3b0d;
+  --color-primary-soft: rgba(217, 72, 20, 0.42);
+  --color-primary-mute: rgba(217, 72, 20, 0.12);
+  --color-select-option-selected: rgba(217, 72, 20, 0.11);
+}
+
+body[theme-mode='dark'][accent-color='bark'] {
+  --color-primary: #a4a482;
+  --color-primary-btn: #6c6c4f;
+  --color-primary-hover: #5d5d43;
+  --color-primary-soft: rgba(164, 164, 130, 0.45);
+  --color-primary-mute: rgba(164, 164, 130, 0.16);
+  --color-select-option-selected: rgba(164, 164, 130, 0.2);
+}
+
+body[theme-mode='light'][accent-color='bark'] {
+  --color-primary: #626247;
+  --color-primary-btn: #626247;
+  --color-primary-hover: #52523a;
+  --color-primary-soft: rgba(98, 98, 71, 0.42);
+  --color-primary-mute: rgba(98, 98, 71, 0.12);
+  --color-select-option-selected: rgba(98, 98, 71, 0.11);
+}
+
+body[theme-mode='dark'][accent-color='sage'] {
+  --color-primary: #84a189;
+  --color-primary-btn: #576d5b;
+  --color-primary-hover: #495d4d;
+  --color-primary-soft: rgba(132, 161, 137, 0.45);
+  --color-primary-mute: rgba(132, 161, 137, 0.16);
+  --color-select-option-selected: rgba(132, 161, 137, 0.2);
+}
+
+body[theme-mode='light'][accent-color='sage'] {
+  --color-primary: #4f6654;
+  --color-primary-btn: #4f6654;
+  --color-primary-hover: #415545;
+  --color-primary-soft: rgba(79, 102, 84, 0.42);
+  --color-primary-mute: rgba(79, 102, 84, 0.12);
+  --color-select-option-selected: rgba(79, 102, 84, 0.11);
+}
+
+body[theme-mode='dark'][accent-color='olive'] {
+  --color-primary: #76b822;
+  --color-primary-btn: #477d02;
+  --color-primary-hover: #3b6901;
+  --color-primary-soft: rgba(118, 184, 34, 0.45);
+  --color-primary-mute: rgba(118, 184, 34, 0.16);
+  --color-select-option-selected: rgba(118, 184, 34, 0.2);
+}
+
+body[theme-mode='light'][accent-color='olive'] {
+  --color-primary: #427501;
+  --color-primary-btn: #427501;
+  --color-primary-hover: #355f01;
+  --color-primary-soft: rgba(66, 117, 1, 0.42);
+  --color-primary-mute: rgba(66, 117, 1, 0.12);
+  --color-select-option-selected: rgba(66, 117, 1, 0.11);
+}
+
+body[theme-mode='dark'][accent-color='viridian'] {
+  --color-primary: #1db07e;
+  --color-primary-btn: #057a52;
+  --color-primary-hover: #046644;
+  --color-primary-soft: rgba(29, 176, 126, 0.45);
+  --color-primary-mute: rgba(29, 176, 126, 0.16);
+  --color-select-option-selected: rgba(29, 176, 126, 0.2);
+}
+
+body[theme-mode='light'][accent-color='viridian'] {
+  --color-primary: #04734d;
+  --color-primary-btn: #04734d;
+  --color-primary-hover: #035e3e;
+  --color-primary-soft: rgba(4, 115, 77, 0.42);
+  --color-primary-mute: rgba(4, 115, 77, 0.12);
+  --color-select-option-selected: rgba(4, 115, 77, 0.11);
+}
+
+body[theme-mode='dark'][accent-color='prussian-green'] {
+  --color-primary: #45a6a3;
+  --color-primary-btn: #297472;
+  --color-primary-hover: #21615f;
+  --color-primary-soft: rgba(69, 166, 163, 0.45);
+  --color-primary-mute: rgba(69, 166, 163, 0.16);
+  --color-select-option-selected: rgba(69, 166, 163, 0.2);
+}
+
+body[theme-mode='light'][accent-color='prussian-green'] {
+  --color-primary: #246b69;
+  --color-primary-btn: #246b69;
+  --color-primary-hover: #1c5755;
+  --color-primary-soft: rgba(36, 107, 105, 0.42);
+  --color-primary-mute: rgba(36, 107, 105, 0.12);
+  --color-select-option-selected: rgba(36, 107, 105, 0.11);
+}
+
+body[theme-mode='dark'][accent-color='blue'] {
+  --color-primary: #3b9cff;
+  --color-primary-btn: #0068d1;
+  --color-primary-hover: #0058b3;
+  --color-primary-soft: rgba(59, 156, 255, 0.45);
+  --color-primary-mute: rgba(59, 156, 255, 0.16);
+  --color-select-option-selected: rgba(59, 156, 255, 0.2);
+}
+
+body[theme-mode='light'][accent-color='blue'] {
+  --color-primary: #0066cc;
+  --color-primary-btn: #0066cc;
+  --color-primary-hover: #0052a3;
+  --color-primary-soft: rgba(0, 102, 204, 0.42);
+  --color-primary-mute: rgba(0, 102, 204, 0.12);
+  --color-select-option-selected: rgba(0, 102, 204, 0.11);
+}
+
+body[theme-mode='dark'][accent-color='purple'] {
+  --color-primary: #a78bfa;
+  --color-primary-btn: #7c3aed;
+  --color-primary-hover: #6d28d9;
+  --color-primary-soft: rgba(167, 139, 250, 0.45);
+  --color-primary-mute: rgba(167, 139, 250, 0.16);
+  --color-select-option-selected: rgba(167, 139, 250, 0.2);
+}
+
+body[theme-mode='light'][accent-color='purple'] {
+  --color-primary: #7c3aed;
+  --color-primary-btn: #7c3aed;
+  --color-primary-hover: #6d28d9;
+  --color-primary-soft: rgba(124, 58, 237, 0.42);
+  --color-primary-mute: rgba(124, 58, 237, 0.12);
+  --color-select-option-selected: rgba(124, 58, 237, 0.11);
+}
+
+body[theme-mode='dark'][accent-color='magenta'] {
+  --color-primary: #d16fd1;
+  --color-primary-btn: #a33ea3;
+  --color-primary-hover: #8c328c;
+  --color-primary-soft: rgba(209, 111, 209, 0.45);
+  --color-primary-mute: rgba(209, 111, 209, 0.16);
+  --color-select-option-selected: rgba(209, 111, 209, 0.2);
+}
+
+body[theme-mode='light'][accent-color='magenta'] {
+  --color-primary: #993899;
+  --color-primary-btn: #993899;
+  --color-primary-hover: #802c80;
+  --color-primary-soft: rgba(153, 56, 153, 0.42);
+  --color-primary-mute: rgba(153, 56, 153, 0.12);
+  --color-select-option-selected: rgba(153, 56, 153, 0.11);
+}
+
+body[theme-mode='dark'][accent-color='red'] {
+  --color-primary: #f05670;
+  --color-primary-btn: #c82944;
+  --color-primary-hover: #ad2038;
+  --color-primary-soft: rgba(240, 86, 112, 0.45);
+  --color-primary-mute: rgba(240, 86, 112, 0.16);
+  --color-select-option-selected: rgba(240, 86, 112, 0.2);
+}
+
+body[theme-mode='light'][accent-color='red'] {
+  --color-primary: #c42742;
+  --color-primary-btn: #c42742;
+  --color-primary-hover: #a61f36;
+  --color-primary-soft: rgba(196, 39, 66, 0.42);
+  --color-primary-mute: rgba(196, 39, 66, 0.12);
+  --color-select-option-selected: rgba(196, 39, 66, 0.11);
+}

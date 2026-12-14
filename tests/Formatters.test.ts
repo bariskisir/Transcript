@@ -1,7 +1,3 @@
-/**
- * Verifies the shared date and duration formatting helpers.
- */
-
 import { describe, expect, it } from 'vitest'
 import { formatDate, formatDuration } from '../src/renderer/src/utils/formatters'
 
@@ -43,14 +39,14 @@ describe('formatDate', () => {
   })
 
   it('formats midnight as 12:xx AM in 12-hour mode', () => {
-    const date = new Date(2026, 11, 25, 0, 15, 0) // midnight local time
+    const date = new Date(2026, 11, 25, 0, 15, 0)
     const result = formatDate(date.toISOString(), '12-hour')
     expect(result).toContain('12:')
     expect(result).toContain('AM')
   })
 
   it('formats noon as 12:xx PM in 12-hour mode', () => {
-    const date = new Date(2026, 11, 25, 12, 0, 0) // noon local time
+    const date = new Date(2026, 11, 25, 12, 0, 0)
     const result = formatDate(date.toISOString(), '12-hour')
     expect(result).toContain('12:')
     expect(result).toContain('PM')

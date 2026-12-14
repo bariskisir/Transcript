@@ -27,9 +27,9 @@
     "src/preload/**/*.ts",
     "src/renderer/src/i18n/index.ts",
     "src/renderer/src/i18n/locales/*.ts",
-    "src/renderer/src/store/appSlice.ts",
-    "src/renderer/src/services/SettingsPersistenceQueue.ts",
-    "src/renderer/src/utils/formatters.ts",
+    "src/renderer/src/state/AppStore.ts",
+    "src/renderer/src/state/SettingsPersistenceQueue.ts",
+    "src/renderer/src/utils/*.ts",
     "src/shared/**/*.ts",
     "tests/**/*.ts"
   ]

@@ -1,10 +1,5 @@
-/**
- * Provides consistent formatting helpers for transcript timestamps and summaries.
- */
+import type { ApiBalance, SessionDocument, SessionSummary, TimeFormat } from '@shared/types'
 
-import type { TimeFormat, SessionDocument, SessionSummary } from '@shared/types'
-
-/** Formats elapsed milliseconds as mm:ss or hh:mm:ss. */
 export const formatDuration = (milliseconds: number): string => {
   const totalSeconds = Math.max(0, Math.floor(milliseconds / 1000))
   const hours = Math.floor(totalSeconds / 3600)
@@ -15,7 +10,6 @@ export const formatDuration = (milliseconds: number): string => {
   return parts.join(':')
 }
 
-/** Formats a stored ISO date as DD.MM.YYYY with the preferred 12- or 24-hour clock. */
 export const formatDate = (isoDate: string, timeFormat: TimeFormat): string => {
   const date = new Date(isoDate)
   const day = date.getDate().toString().padStart(2, '0')
@@ -33,17 +27,38 @@ export const formatDate = (isoDate: string, timeFormat: TimeFormat): string => {
   return `${day}.${month}.${year} ${localHours.toString().padStart(2, '0')}:${minutes}`
 }
 
-/** Converts a complete session into a compact history summary. */
-export const toSessionSummary = (session: SessionDocument): SessionSummary => ({
-  id: session.id,
-  title: session.title,
-  isDefaultTitle: session.isDefaultTitle,
-  language: session.language,
-  createdAt: session.createdAt,
-  updatedAt: session.updatedAt,
-  durationMs: session.durationMs,
-  segmentCount: session.segments.length,
-  preview: session.segments
+export const formatBytes = (bytes: number): string => {
+  if (bytes <= 0) return '0 B'
+  const units = ['B', 'KB', 'MB', 'GB']
+  const exponent = Math.min(units.length - 1, Math.floor(Math.log(bytes) / Math.log(1024)))
+  const scaled = bytes / 1024 ** exponent
+  return `${scaled >= 100 || exponent === 0 ? Math.round(scaled) : scaled.toFixed(1)} ${units[exponent]}`
+}
+
+export const formatHourlyPrice = (priceUsd: number | null): string => {
+  if (priceUsd === null || !Number.isFinite(priceUsd)) return ''
+  return `$${priceUsd.toFixed(priceUsd >= 0.1 ? 2 : 3)}/hr`
+}
+
+export const formatBalance = (balances: ApiBalance[]): string =>
+  balances
+    .map((entry) => {
+      if (entry.units === 'USD') return `$${entry.amount.toFixed(2)}`
+      if (entry.units === 'CNY') return `¥${entry.amount.toFixed(2)}`
+      return `${entry.amount.toFixed(2)} ${entry.units}`
+    })
+    .join(' · ')
+
+export const toSessionSummary = (document: SessionDocument): SessionSummary => ({
+  id: document.id,
+  title: document.title,
+  isDefaultTitle: document.isDefaultTitle,
+  language: document.language,
+  createdAt: document.createdAt,
+  updatedAt: document.updatedAt,
+  durationMs: document.durationMs,
+  segmentCount: document.segments.length,
+  preview: document.segments
     .map((segment) => segment.text)
     .join(' ')
     .slice(0, 140),

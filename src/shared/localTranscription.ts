@@ -1,7 +1,3 @@
-/**
- * Defines serializable local-model catalog, download, and engine lifecycle contracts.
- */
-
 export const LOCAL_MODEL_ORIGINS = [
   'catalog',
   'managed',
@@ -17,7 +13,6 @@ export const LOCAL_MODEL_OPERATION_PHASES = [
 ] as const
 export const LOCAL_ENGINE_STATES = ['unloaded', 'loading', 'ready', 'error'] as const
 
-/** Whisper language identifiers ordered with the most common choices first. */
 export const LOCAL_TRANSCRIPTION_LANGUAGES = [
   'en',
   'tr',
@@ -121,14 +116,10 @@ export const LOCAL_TRANSCRIPTION_LANGUAGES = [
   'yue',
 ] as const
 
-/** Describes where the currently usable copy of a local model resides. */
 export type LocalModelOrigin = (typeof LOCAL_MODEL_ORIGINS)[number]
-/** Describes one model download or verification transition. */
 export type LocalModelOperationPhase = (typeof LOCAL_MODEL_OPERATION_PHASES)[number]
-/** Describes the worker-hosted local transcription engine lifecycle. */
 export type LocalEngineState = (typeof LOCAL_ENGINE_STATES)[number]
 
-/** Renderer-safe metadata for one catalog or locally discovered ASR model bundle. */
 export interface LocalModelInfo {
   id: string
   name: string
@@ -150,7 +141,6 @@ export interface LocalModelInfo {
   isCustom: boolean
 }
 
-/** Incremental status for a managed local-model download. */
 export interface LocalModelOperationEvent {
   modelId: string
   phase: LocalModelOperationPhase
@@ -161,7 +151,6 @@ export interface LocalModelOperationEvent {
   message?: string
 }
 
-/** Native model loading status shared by settings and recording flows. */
 export interface LocalEngineStateEvent {
   state: LocalEngineState
   modelId?: string

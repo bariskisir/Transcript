@@ -1,0 +1,232 @@
+.bar {
+  height: 44px;
+  flex: 0 0 44px;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--color-border-soft);
+  background: var(--color-background-soft);
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.recordButton {
+  height: 28px;
+  padding: 0 11px;
+  font-weight: 600;
+  flex: 0 0 auto;
+}
+
+.recordLabel {
+  white-space: nowrap;
+}
+
+.divider {
+  width: 1px;
+  height: 18px;
+  flex: 0 0 1px;
+  margin: 0 2px;
+  background: var(--color-border-soft);
+}
+
+.sources {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.pill {
+  position: relative;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  overflow: hidden;
+  transition: border-color 120ms ease;
+}
+
+.pillMicActive,
+.pillSpeakerActive {
+  border-color: var(--color-border-strong);
+}
+
+.pillMain {
+  width: 28px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--color-hover);
+  }
+}
+
+.micOn {
+  color: var(--color-mic);
+}
+
+.speakerOn {
+  color: var(--color-speaker);
+}
+
+.sourceOff {
+  color: var(--color-text-3);
+}
+
+.pillChevron {
+  width: 18px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--color-border-soft);
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--color-hover);
+    color: var(--color-text-1);
+  }
+}
+
+.levelBar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  pointer-events: none;
+  transition: width 90ms linear;
+}
+
+.levelMic {
+  background: var(--color-mic);
+}
+
+.levelSpeaker {
+  background: var(--color-speaker);
+}
+
+.languageGroup,
+.translationGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  min-width: 0;
+  padding-left: 2px;
+}
+
+.groupIcon {
+  flex: 0 0 auto;
+  color: var(--color-text-3);
+}
+
+.translationLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-2);
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.languageSelect {
+  width: 152px;
+}
+
+.translationSelect {
+  width: 120px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+  min-width: 2px;
+}
+
+@container (max-width: 880px) {
+  .translationLabel {
+    display: none;
+  }
+}
+
+@container (max-width: 720px) {
+  .languageSelect {
+    width: 116px;
+  }
+
+  .translationSelect {
+    width: 96px;
+  }
+}
+
+@container (max-width: 560px) {
+  .bar {
+    padding: 0 8px;
+    gap: 4px;
+  }
+}
+
+@container (max-width: 470px) {
+  .recordButton {
+    width: 28px;
+    padding: 0;
+  }
+
+  .recordLabel {
+    display: none;
+  }
+
+  .languageGroup .groupIcon,
+  .translationGroup .groupIcon {
+    display: none;
+  }
+
+  .languageSelect {
+    width: 92px;
+  }
+
+  .translationSelect {
+    width: 78px;
+  }
+}

@@ -1,18 +1,12 @@
-/**
- * Translates completed sentences through Google Translate's public web endpoint.
- */
-
 import { toGoogleLanguageCode, type TranslationTargetLanguage } from '@shared/translation'
-import { httpFetch } from './HttpFetch'
+import { httpFetch } from '../net/HttpClient'
 
 const GOOGLE_TRANSLATE_ENDPOINT = 'https://translate.googleapis.com/translate_a/single'
 const REQUEST_TIMEOUT_MS = 10_000
 
 export default class GoogleTranslateService {
-  /** Creates a translator with an injectable fetch boundary for deterministic tests. */
   public constructor(private readonly fetcher: typeof fetch = httpFetch) {}
 
-  /** Translates one non-empty sentence and combines Google's nested response chunks. */
   public async translate(
     sentence: string,
     sourceLanguage: string,
@@ -39,7 +33,6 @@ export default class GoogleTranslateService {
     return this.extractTranslation(payload)
   }
 
-  /** Reads translated strings from Google's nested array response without trusting its shape. */
   private extractTranslation(payload: unknown): string {
     if (!Array.isArray(payload) || !Array.isArray(payload[0])) return ''
     return payload[0]

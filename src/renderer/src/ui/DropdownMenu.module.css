@@ -1,0 +1,83 @@
+.menu {
+  position: fixed;
+  z-index: 1300;
+  min-width: 176px;
+  max-width: 300px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 4px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-select-popup-bg);
+  box-shadow: var(--shadow-select-popup);
+  animation: menuIn 100ms ease-out;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.item {
+  width: 100%;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--color-text-1);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 110ms ease;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background: var(--color-select-option-hover);
+  }
+}
+
+.checked {
+  background: var(--color-select-option-selected);
+  font-weight: 500;
+}
+
+.label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.checkIcon {
+  flex: 0 0 auto;
+  color: var(--color-primary);
+}
+
+.danger {
+  color: var(--color-error);
+
+  &:hover:not(:disabled) {
+    background: var(--color-error-mute);
+  }
+}
+
+.divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--color-border-soft);
+}

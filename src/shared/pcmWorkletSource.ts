@@ -1,11 +1,5 @@
-/**
- * Contains the isolated AudioWorklet source used for 16 kHz mono PCM16 conversion.
- */
-
 export const PCM_WORKLET_SOURCE = `
-/** Converts Web Audio float frames into bounded PCM16 chunks. */
 class TranscriptPcmProcessor extends AudioWorkletProcessor {
-  /** Initializes the resampler and output buffers. */
   constructor(options) {
     super()
     this.targetRate = options.processorOptions.targetRate
@@ -19,7 +13,6 @@ class TranscriptPcmProcessor extends AudioWorkletProcessor {
     }
   }
 
-  /** Downsamples each render quantum and reports both PCM and meter data. */
   process(inputs) {
     const channels = inputs[0]
     const firstChannel = channels && channels[0]
@@ -54,7 +47,6 @@ class TranscriptPcmProcessor extends AudioWorkletProcessor {
     return true
   }
 
-  /** Emits the last partial packet and confirms that the renderer can close safely. */
   flush() {
     if (this.output.length > 0) {
       const pcm = Int16Array.from(this.output.splice(0))
